@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Vigia (vigía) — Espera sin ti: el trabajo largo de la IA sigue solo y te avisa al final</title>
 <meta content="Tres formas de que el trabajo lento de un agente de IA espere entre fases sin que estés frente a la pantalla: el vigía, el flujo con compuerta y la fila que retoma. Diagramas animados y un vigía listo." name="description"/>
 <meta content="Vigia (vigía) — Espera sin ti: deja la pantalla, el trabajo sigue" property="og:title"/>
 <meta content="Vigía, flujo con compuerta y fila que retoma: las tres formas que usa ARCKHÉ para que la IA espere sin gastar." property="og:description"/>
-<meta content="https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/assets/banner-es.jpg" property="og:image"/>
+<meta content="https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/assets/../capa/capa.png" property="og:image"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet"/>
@@ -16,28 +17,28 @@
 <link href="https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/es/" hreflang="es" rel="alternate"/>
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#FACC15; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
-    --fill:#FACC15; --tint:rgba(250,204,21,.12); --ok:#7CE0C6; --bad:#F0918A;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
+    --fill:#6C67BD; --tint:rgba(250,204,21,.12); --ok:#6C67BD; --bad:#F0918A;
     --nd:#1b1b24; --ndon:#2a2410;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#a16207; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
-    --fill:#FACC15; --tint:#FEF9C3; --ok:#0E6B55; --bad:#A83426;
-    --nd:#ffffff; --ndon:#FEF9C3;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
+    --fill:#6C67BD; --tint:#6C67BD; --ok:#0E6B55; --bad:#A83426;
+    --nd:#ffffff; --ndon:#6C67BD;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
   body.light nav{background:rgba(246,247,249,.85)}
-  body.light .amb{color:var(--txt);background:linear-gradient(transparent 55%,#FACC15 55%)}
+  body.light .amb{color:var(--txt);background:linear-gradient(transparent 55%,#6C67BD 55%)}
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-family:Sora,sans-serif;line-height:1.15;margin:0}
   a{color:var(--amb);text-decoration:none}
-  body.light main a:not(.btn),body.light footer a{color:#854d0e;text-decoration:underline;text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  body.light main a:not(.btn),body.light footer a{color:#6C67BD;text-decoration:underline;text-decoration-color:#6C67BD;text-decoration-thickness:3px}
   .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
   .mut{color:var(--mut)} .amb{color:var(--amb)}
   .chip{display:inline-block;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amb);font-weight:600;font-family:Sora}
@@ -56,7 +57,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:var(--tint)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--fill);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--fill);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:1500px){nav .links a.opt{display:none}}
   @media(max-width:860px){nav .links a.sec{display:none}}
@@ -95,21 +96,21 @@
   .fonte{font-size:.86rem;color:var(--mut);margin-top:14px;max-width:80ch}
   .tl{list-style:none;margin:0;padding:0;counter-reset:t}
   .tl li{position:relative;padding:0 0 18px 48px;counter-increment:t}
-  .tl li::before{content:counter(t);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--fill);color:#1a1206;font:800 .95rem/32px Sora,sans-serif;text-align:center}
+  .tl li::before{content:counter(t);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:10px;background:var(--fill);color:#0a0a14;font:800 .95rem/32px Sora,sans-serif;text-align:center}
   .tl li::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--line)}
   .tl li:last-child::after{display:none}
   .tl b{font-family:Sora}
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:28px}
   .step>div{min-width:0}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--fill);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--fill);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .5em}
   .pedido{position:relative;background:var(--card);border:1px solid var(--amb);border-radius:12px;padding:16px 18px;margin-top:10px}
   .pedido p{margin:0;color:var(--txt);font-size:.95rem;padding-right:84px;overflow-wrap:anywhere}
-  .copiar{position:absolute;top:10px;right:10px;background:var(--fill);color:#1a1206;border:0;border-radius:8px;padding:.35em .8em;font:600 .82rem Sora;cursor:pointer}
+  .copiar{position:absolute;top:10px;right:10px;background:var(--fill);color:#0a0a14;border:0;border-radius:8px;padding:.35em .8em;font:600 .82rem Sora;cursor:pointer}
   @media(max-width:520px){.pedido p{padding-right:0;padding-top:30px}}
   .prova{background:var(--card);border:1px solid var(--amb);border-radius:16px;padding:26px 26px 22px;margin-top:6px}
-  body.light .prova{border-color:#EAB308}
+  body.light .prova{border-color:#6C67BD}
   blockquote{margin:6px 0 0;padding:14px 18px;border-left:3px solid var(--fill);background:var(--bg2);border-radius:0 10px 10px 0;font-size:1.02rem}
   footer{padding:46px 0;text-align:center;color:var(--mut);font-size:.9rem}
   .pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.3em .8em;font-size:.78rem;color:var(--mut);margin:4px}
@@ -142,8 +143,8 @@
   .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
   .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
   .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
-  body.light .ping{fill:#854d0e}
-  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  body.light .ping{fill:#6C67BD}
+  .tok{fill:var(--amb)} body.light .tok{fill:#6C67BD}
   .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
   .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}
   .cmp{width:100%;border-collapse:collapse;font-size:.95rem}
@@ -153,6 +154,7 @@
   .cmpwrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-top:28px}
   @media(max-width:640px){.cmp thead{display:none}.cmp tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}.cmp td{display:block;border:none;padding:3px 14px}.cmp td:first-child{padding-top:8px}}
 </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 <nav><div class="wrap">
@@ -172,7 +174,7 @@
 <a class="sec opt" href="#prova">La prueba</a>
 <span class="lang"><a href="../">PT</a><a href="../en/">EN</a><a class="on" href="./">ES</a></span>
 <button aria-label="Cambiar tema" class="tgl" id="themeToggle" title="Cambiar tema">🌙</button>
-<a class="btn" href="https://github.com/linnoff88-dev/espera-sem-voce" rel="noopener" target="_blank">GitHub</a>
+<a class="btn" href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce" rel="noopener" target="_blank">GitHub</a>
 </div>
 </div></nav>
 <header class="hero" id="top">
@@ -180,7 +182,7 @@
 <div class="wrap">
 <div class="h-top"><span class="chip">Kit gratis · 3 formas de esperar · con diagramas animados</span>
 <h1>Lanzas el trabajo lento y te alejas de la pantalla. <span class="amb">Espera sin ti</span>: sigue solo y te avisa al final</h1></div>
-<figure class="f2"><img alt="Espera sin ti: el trabajo largo sigue solo y te avisa al final" src="../assets/banner-es.jpg"/></figure>
+<figure class="f2"><img alt="Espera sin ti: el trabajo largo sigue solo y te avisa al final" src="../assets/../capa/capa.png"/></figure>
 <div class="h-bot"><p class="lead">El video con avatar tarda una hora en estar listo, el montaje final se lleva la tarde. Hoy te quedas con la conversación de la IA abierta, mirando la pantalla, y cada "¿ya está listo?" gasta la cuota de tu suscripción. Aquí tienes las tres formas que ARCKHÉ usa todos los días para que la IA espere sin ti y sin gastar: el vigía, el flujo con compuerta y la fila que retoma.</p>
 <div class="cta">
 <a class="btn" href="#como">Ver las tres formas</a>
@@ -257,7 +259,7 @@
 <span class="chip">Las tres formas</span>
 <h2>Tres formas de esperar, <span class="amb">sin jerga</span></h2>
 <p class="sub">Cada diagrama avanza solo: la bolita es el trabajo, el marco punteado es donde espera. Usa el botón para pausar o repetir.</p>
-<figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><img alt="Las tres formas de esperar: vigía, flujo con compuerta y fila que retoma" src="../assets/banner-grade-es.jpg" style="width:100%;display:block"/></figure>
+<figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line)"><img alt="Las tres formas de esperar: vigía, flujo con compuerta y fila que retoma" src="../assets/../capa/capa.png" style="width:100%;display:block"/></figure>
 
 <div class="jeito">
 <div class="diag" data-diag>
@@ -283,7 +285,7 @@
 <p>Cuando lo está, abre una <strong>conversación nueva</strong> de la IA, que lee solo la nota y llega hasta el final: monta, revisa, publica. Recibes un aviso con el resultado.</p>
 <div class="analog"><b>Como en la vida diaria:</b> dejas el auto en el taller con una nota ("cambiar el aceite, no tocar la radio") y te vas. El portero mira cada cierto tiempo si llegó el repuesto; cuando llega, llama al mecánico, que lee la nota y hace el trabajo. Tú solo recibes el mensaje "auto listo".</div>
 <div class="prazos"><span>revisa cada <b>5 min</b></span><span>espera hasta <b>8 h</b></span><span>trabajo que murió: aviso en <b>20 min</b></span><span>la IA nueva tiene hasta <b>3 h</b></span></div>
-<p class="origem">De dónde viene: el vigía <strong>continua</strong> del proyecto interno de ARCKHÉ (que no es público). La versión de ejemplo, con el mismo diseño, está <a href="https://github.com/linnoff88-dev/espera-sem-voce/tree/main/vigia" rel="noopener" target="_blank">en este kit</a>.</p>
+<p class="origem">De dónde viene: el vigía <strong>continua</strong> del proyecto interno de ARCKHÉ (que no es público). La versión de ejemplo, con el mismo diseño, está <a href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce/tree/main/vigia" rel="noopener" target="_blank">en este kit</a>.</p>
 </div>
 </div>
 
@@ -392,19 +394,19 @@
 <h2>No instalas nada <span class="amb">a mano</span></h2>
 <div class="step"><div class="b">1</div><div><h3>Abre un agente de IA en tu computadora</h3><p>Un agente es la IA que, además de conversar, modifica archivos y ejecuta programas, siempre pidiendo permiso. Los más usados son <a href="https://claude.com/product/claude-code" rel="noopener" target="_blank">Claude Code</a> (de Anthropic) y <a href="https://developers.openai.com/codex" rel="noopener" target="_blank">Codex</a> (de OpenAI). Abre el agente en la carpeta de tu proyecto.</p></div></div>
 <div class="step"><div class="b">2</div><div><h3>Pega el pedido</h3><p>La IA lee el kit, mira tus trabajos lentos y te dice, en lenguaje simple, cuál de las tres formas sirve.</p>
-<div class="pedido"><button class="copiar" type="button">Copiar</button><p>Lee el repositorio https://github.com/linnoff88-dev/espera-sem-voce (el README y la carpeta vigia). Después mira mi proyecto y pregúntame qué trabajos tardan (video, render, transcripción, generador externo) y cómo espero hoy. Dime, en lenguaje simple, cuál de las tres formas sirve para cada uno (vigía, flujo con compuerta o fila que retoma), cuánto tiempo dejaría de estar con la conversación abierta y qué haría falta para que el vigía sepa preguntar "¿ya está listo?". No instales ni cambies nada antes de mi sí. Con mi sí: copia el vigía de ejemplo, ejecuta su prueba, arma la primera nota y la primera verificación para un trabajo mío, conecta el aviso en mi celular por Telegram y dime si esta computadora puede suspenderse o apagarse mientras espera.</p></div></div></div>
+<div class="pedido"><button class="copiar" type="button">Copiar</button><p>Lee el repositorio https://github.com/linnoff88-dev/arckhe-espera-sem-voce (el README y la carpeta vigia). Después mira mi proyecto y pregúntame qué trabajos tardan (video, render, transcripción, generador externo) y cómo espero hoy. Dime, en lenguaje simple, cuál de las tres formas sirve para cada uno (vigía, flujo con compuerta o fila que retoma), cuánto tiempo dejaría de estar con la conversación abierta y qué haría falta para que el vigía sepa preguntar "¿ya está listo?". No instales ni cambies nada antes de mi sí. Con mi sí: copia el vigía de ejemplo, ejecuta su prueba, arma la primera nota y la primera verificación para un trabajo mío, conecta el aviso en mi celular por Telegram y dime si esta computadora puede suspenderse o apagarse mientras espera.</p></div></div></div>
 <div class="step"><div class="b">3</div><div><h3>Di que sí a lo que tenga sentido</h3><p>Lanza un trabajo de verdad, cierra la conversación y aléjate de la pantalla, con la computadora encendida y sin suspenderse. Espera el aviso en el celular. Si todavía no tienes un bot en Telegram, tu IA te guía para crear uno en pocos minutos.</p></div></div>
 <div class="grid g2" style="margin-top:10px">
 <div class="card"><h3>🌐 ¿Solo quieres entender, sin instalar?</h3><p>Los diagramas de arriba son la explicación completa: mira cada uno hasta el final. No hay versión en línea para usar, porque el vigía corre en tu computadora.</p></div>
-<div class="card"><h3>⬇️ ¿Dónde descargar?</h3><p>No hay instalador: es una carpeta con un programa pequeño (hecho en Python, que tu IA instala si falta). Descarga el <a href="https://github.com/linnoff88-dev/espera-sem-voce/archive/refs/heads/main.zip">ZIP del kit</a> o mira el <a href="https://github.com/linnoff88-dev/espera-sem-voce" rel="noopener" target="_blank">repositorio</a>.</p></div>
+<div class="card"><h3>⬇️ ¿Dónde descargar?</h3><p>No hay instalador: es una carpeta con un programa pequeño (hecho en Python, que tu IA instala si falta). Descarga el <a href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce/archive/refs/heads/main.zip">ZIP del kit</a> o mira el <a href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce" rel="noopener" target="_blank">repositorio</a>.</p></div>
 </div>
-<div class="card" style="margin-top:16px"><h3>🧑‍💻 ¿Tienes perfil técnico?</h3><p>Cómo corre el vigía, la prueba, los plazos exactos y dónde está cada pieza en los proyectos de origen están en el README.</p><p><a class="btn" href="https://github.com/linnoff88-dev/espera-sem-voce/blob/main/README.es.md#instalación-técnica" rel="noopener" target="_blank">Ver la parte técnica</a></p></div>
+<div class="card" style="margin-top:16px"><h3>🧑‍💻 ¿Tienes perfil técnico?</h3><p>Cómo corre el vigía, la prueba, los plazos exactos y dónde está cada pieza en los proyectos de origen están en el README.</p><p><a class="btn" href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce/blob/main/README.es.md#instalación-técnica" rel="noopener" target="_blank">Ver la parte técnica</a></p></div>
 </div></section>
 <section id="base"><div class="wrap">
 <span class="chip">De dónde viene</span>
 <h2>Tres sistemas <span class="amb">que corren todos los días</span></h2>
 <div class="grid g3">
-<div class="card"><h3>⏳ Vigía continua</h3><p>Parte del proyecto interno de ARCKHÉ, que es privado. Espera videos con avatar y montajes desde octubre de 2026 y llama a la conversación nueva de la IA. Su diseño está copiado, en versión reducida, en la carpeta vigia de este kit.</p><p><a href="https://github.com/linnoff88-dev/espera-sem-voce/tree/main/vigia" rel="noopener" target="_blank">Ver el vigía de ejemplo</a></p></div>
+<div class="card"><h3>⏳ Vigía continua</h3><p>Parte del proyecto interno de ARCKHÉ, que es privado. Espera videos con avatar y montajes desde octubre de 2026 y llama a la conversación nueva de la IA. Su diseño está copiado, en versión reducida, en la carpeta vigia de este kit.</p><p><a href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce/tree/main/vigia" rel="noopener" target="_blank">Ver el vigía de ejemplo</a></p></div>
 <div class="card"><h3>🏭 ARCKHÉccbot</h3><p>El bot de producción de ARCKHÉ en Telegram: comandos que se vuelven flujos de fases, con compuerta de aprobación y fases que esperan al generador de video. Código abierto.</p><p><a href="https://github.com/linnoff88-dev/ARCKHÉccbot" rel="noopener" target="_blank">Ver ARCKHÉccbot</a></p></div>
 <div class="card"><h3>🤖 openpcbotv3</h3><p>El asistente personal de ARCKHÉ (Jarvis): fila guardada, señal de vida, nuevos intentos y el lugar adonde llegan los avisos de los otros sistemas. Código abierto.</p><p><a href="https://github.com/linnoff88-dev/openpcbotv3" rel="noopener" target="_blank">Ver openpcbotv3</a></p></div>
 </div>
@@ -440,7 +442,7 @@
 </main>
 <footer><div class="wrap">
 <span class="pill">gratis</span><span class="pill">código abierto</span><span class="pill">aviso por Telegram</span><span class="pill">cualquier IA</span>
-<p><a href="https://github.com/linnoff88-dev/espera-sem-voce" rel="noopener" target="_blank">github.com/linnoff88-dev/espera-sem-voce</a> · <a href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
+<p><a href="https://github.com/linnoff88-dev/arckhe-espera-sem-voce" rel="noopener" target="_blank">github.com/linnoff88-dev/arckhe-espera-sem-voce</a> · <a href="https://ARCKHÉ AI" rel="noopener" target="_blank">ARCKHÉ AI</a></p>
 </div></footer>
 <script>
 (function(){var b=document.body,t=document.getElementById('themeToggle');

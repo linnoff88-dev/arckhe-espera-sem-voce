@@ -1,12 +1,12 @@
 # Espera sem você
 
-[![Espera sem você](guia/assets/banner.jpg)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/)
+[![Espera sem você](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
 ## O que é
 
-**Você quer pedir um trabalho longo à IA, ir cuidar da vida e receber só o aviso de que terminou.** Este kit gratuito explica, com diagramas animados, os três jeitos que os sistemas da ARCKHÉ usam para esperar entre uma fase e outra: um **vigia** que confere de tempos em tempos e chama uma conversa nova da IA quando fica pronto, um **fluxo com portão** que para e espera o seu "pode seguir", e uma **fila que retoma** o trabalho depois de uma queda. Traz também um vigia pronto para você usar. Para começar, basta colar um pedido no Claude Code ou no Codex.
+**Você quer pedir um trabalho longo à IA, ir cuidar da vida e receber só o aviso de que terminou.** Este kit gratuito explica, com diagramas animados, os três jeitos que os sistemas da ARCKHÉ AI usam para esperar entre uma fase e outra: um **vigia** que confere de tempos em tempos e chama uma conversa nova da IA quando fica pronto, um **fluxo com portão** que para e espera o seu "pode seguir", e uma **fila que retoma** o trabalho depois de uma queda. Traz também um vigia pronto para você usar. Para começar, basta colar um pedido no Claude Code ou no Codex.
 
 ## 📖 Guia de uso
 
@@ -16,7 +16,7 @@ Guia completo (landing + diagramas animados): **https://linnoff88-dev.github.io/
 
 Abra o Claude Code ou o Codex na pasta do seu projeto e cole:
 
-> Leia o repositório https://github.com/linnoff88-dev/espera-sem-voce (o README e a pasta vigia). Depois olhe o meu projeto e me pergunte quais trabalhos demoram (vídeo, render, transcrição, gerador externo) e como eu espero hoje. Me diga, em linguagem simples, qual dos três jeitos serve para cada um (vigia, fluxo com portão ou fila que retoma), quanto tempo eu deixaria de ficar com a conversa aberta e o que precisaria para o vigia saber perguntar "ficou pronto?". Não instale nem mude nada antes do meu sim. Com o meu sim: copie o vigia de exemplo, rode o teste dele, e monte o primeiro bilhete e a primeira conferência para um trabalho meu.
+> Leia o repositório https://github.com/linnoff88-dev/arckhe-espera-sem-voce (o README e a pasta vigia). Depois olhe o meu projeto e me pergunte quais trabalhos demoram (vídeo, render, transcrição, gerador externo) e como eu espero hoje. Me diga, em linguagem simples, qual dos três jeitos serve para cada um (vigia, fluxo com portão ou fila que retoma), quanto tempo eu deixaria de ficar com a conversa aberta e o que precisaria para o vigia saber perguntar "ficou pronto?". Não instale nem mude nada antes do meu sim. Com o meu sim: copie o vigia de exemplo, rode o teste dele, e monte o primeiro bilhete e a primeira conferência para um trabalho meu.
 
 ## Os três jeitos de esperar
 
@@ -27,7 +27,7 @@ Abra o Claude Code ou o Codex na pasta do seu projeto e cole:
 | Confere | a cada 5 min | a cada 1 a 5 min (definido por fase) | especialistas a cada 15–20 s; sinal de vida a cada 30 s |
 | Desiste | 8 h sem ficar pronto (ajustável) | no limite de cada fase (1 h a 40 h; 10 h no r7ex, 40 h no avatar do promoavatar) | pedido de chat/agente: 1 tentativa; caiu → `failed` + aviso, retoma com `/job N`. Tarefa agendada: 2 tentativas (nova após 30 s) |
 | Aprovação no meio | não (as ordens vão no bilhete) | sim, no portão | não; retomar depois com `/job` |
-| Origem | vigia `continua` (projeto interno, privado) → cópia em [`vigia/`](vigia/) | [ARCKHÉccbot](https://github.com/linnoff88-dev/ARCKHÉccbot) | [openpcbotv3](https://github.com/linnoff88-dev/openpcbotv3) |
+| Origem | vigia `continua` (projeto interno, privado) → cópia em [`vigia/`](vigia/) | [arckheccbot](https://github.com/linnoff88-dev/arckheccbot) | [openpcbotv3](https://github.com/linnoff88-dev/openpcbotv3) |
 
 ---
 
@@ -43,7 +43,7 @@ Abra o Claude Code ou o Codex na pasta do seu projeto e cole:
 ### Testar o vigia (poucos segundos, sem IA)
 
 ```bash
-git clone https://github.com/linnoff88-dev/espera-sem-voce && cd espera-sem-voce
+git clone https://github.com/linnoff88-dev/arckhe-espera-sem-voce && cd espera-sem-voce
 bash vigia/testar.sh        # 5 de 5 ok
 ```
 
@@ -68,9 +68,11 @@ systemctl --user daemon-reload && systemctl --user enable --now vigia.timer
 cp vigia/systemd/vistoria-*.service vigia/systemd/vistoria-*.timer ~/.config/systemd/user/
 systemctl --user daemon-reload && systemctl --user enable --now vistoria-hora.timer vistoria-dia.timer
 
-python3 vigia/vigia.py status      # mostra a hora da última rodada
+python3 vigia/vigia.py status      # última rodada + a cadeia de tentativas de cada trabalho
 python3 vigia/vistoria.py ver      # o relatório, sem avisar
 ```
+
+**Nova tentativa = mesma cadeia.** Registrar de novo o mesmo `--nome` depois de falhar, parar ou terminar abre a tentativa seguinte da mesma cadeia: o ID da cadeia fica, a tentativa ganha número (`video-x#t2` em todo aviso e no log), a anterior vai para o histórico com o resultado, e o `CONTINUAR.resultado` velho vira `CONTINUAR.resultado.t1` (a tentativa nova nunca herda o resultado da outra). O que mudou é anotado sozinho pelo hash do `CONTINUAR.md`: igual = "mesma entrada, nova chance"; diferente = o texto de `--mudou "<o quê>"`. O `status` mostra a cadeia inteira, uma linha por tentativa. Dentro da fase 2, cada passo refeito vira uma linha `REFEITO: <passo> — <o que trocou>` no resultado. As vistorias também acompanham: a de hora em hora cita a tentativa (`nome#tN`) em cada problema, e o relatório do dia conta todas as tentativas que acabaram nas 24 h e lista as cadeias com tentativa nova, com o que mudou em cada uma, avisando quando a mesma entrada falhou de novo.
 
 Variáveis: `VIGIA_ESTADO` (arquivo de estado), `VIGIA_FASE2` (comando da fase 2, recebe `$PASTA`), `VIGIA_AVISO` (comando que avisa, recebe `$MSG`). Sem `VIGIA_AVISO` o aviso só vai para o log; para chegar no celular, ligue o seu bot do Telegram:
 
@@ -108,9 +110,9 @@ O timer do systemd não vê o `export` do terminal: ponha a mesma linha no `vigi
 
 ### Onde está cada peça nos projetos de origem
 
-- **Fluxo com portão (ARCKHÉccbot):** fase de espera = `espera: {intervalo, timeout}` em `src/dominio/flow.ts`; portão = `pausa_apos`; a fase que baixa o vídeo do HeyGen, achando-o pelo título (o que permite retomar depois de uma queda), em `src/fila/tarefas/heygen.ts`. Como plugar: `docs/plugar-fluxo.md`.
+- **Fluxo com portão (arckheccbot):** fase de espera = `espera: {intervalo, timeout}` em `src/dominio/flow.ts`; portão = `pausa_apos`; a fase que baixa o vídeo do HeyGen, achando-o pelo título (o que permite retomar depois de uma queda), em `src/fila/tarefas/heygen.ts`. Como plugar: `docs/plugar-fluxo.md`.
 - **Fila que retoma (openpcbotv3):** estados `queued | running | done | failed | canceled` em `src/fila/types.ts`; lease de 120 s renovado a cada 30 s em `src/index.ts`; lease vencido volta para `queued` se ainda há tentativa, senão `failed` com aviso (`recuperarLeasesVencidos` em `src/fila/store.ts`). Pedidos de chat e agente entram com `max_tentativas: 1` (`src/orquestrador/orquestrador.ts`); tarefas agendadas com 2, e a nova tentativa espera 30 s × 2ⁿ⁻¹. O líder espera os especialistas com `aindaNao` a cada 15–20 s (`src/orquestrador/tarefas-fila.ts`); `/status` e `/job N continue de onde parou` em `src/orquestrador/comandos.ts`.
-- **Vigia (continua):** repositório privado da ARCKHÉ; o desenho está reproduzido aqui em `vigia/vigia.py`, sem as partes da máquina (aviso no bot, fila em série, motor de IA configurável). A vistoria de lá (`continua/vistoria.py`, desde 25/11/2026) lê o journal do systemd em vez do arquivo `ultima-rodada`; a daqui usa o arquivo para rodar também com cron no macOS.
+- **Vigia (continua):** repositório privado da ARCKHÉ AI; o desenho está reproduzido aqui em `vigia/vigia.py`, sem as partes da máquina (aviso no bot, fila em série, motor de IA configurável). A vistoria de lá (`continua/vistoria.py`, desde 25/11/2026) lê o journal do systemd em vez do arquivo `ultima-rodada`; a daqui usa o arquivo para rodar também com cron no macOS.
 
 ## O processo, do início ao fim
 
@@ -120,7 +122,7 @@ O timer do systemd não vê o `export` do terminal: ponha a mesma linha no `vigi
 |---|---|---|---|
 | 1 | Fase 1 | a IA faz a parte que pensa (roteiro, aprovação) e dispara o trabalho demorado | 🧠 |
 | 2 | Bilhete | escreve `<pasta>/CONTINUAR.md`: o que falta, as suas ordens citadas, as travas | 🧠 |
-| 3 | Registrar | `vigia.py add <pasta> --confere "<cmd>" [--teto-h 8]` → aviso "Fase 1 concluída, pode fechar" | 🧠 |
+| 3 | Registrar | `vigia.py add <pasta> --confere "<cmd>" [--teto-h 8] [--mudou "…"]` → aviso "Fase 1 concluída, pode fechar" | 🧠 |
 | 4 | Esperar | o timer roda `vigia.py rodada` a cada 5 min; nenhuma IA ligada | ⚙️ |
 | 5 | Pronto | última linha do `--confere` = `pronto` → abre a fase 2 (até 3 h) | ⚙️ |
 | 6 | Fase 2 | a IA nova lê só o `CONTINUAR.md`, termina e grava `CONTINUAR.resultado` | 🤖 |
@@ -129,4 +131,4 @@ O timer do systemd não vê o `export` do terminal: ponha a mesma linha no `vigi
 
 ## Licença
 
-MIT. Feito pela [ARCKHÉ AI](https://ARCKHÉ AI): conteúdo aberto e gratuito.
+MIT. Feito pela [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-espera-sem-voce): conteúdo aberto e gratuito.

@@ -1,6 +1,6 @@
 # Wait Without You
 
-[![Wait Without You](guia/assets/banner-en.jpg)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/en/)
+[![Wait Without You](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -16,7 +16,7 @@ Full guide (landing page + animated diagrams): **https://linnoff88-dev.github.io
 
 Open Claude Code or Codex in your project folder and paste:
 
-> Read the repository https://github.com/linnoff88-dev/espera-sem-voce (the README and the vigia folder). Then look at my project and ask me which jobs take a long time (video, render, transcription, external generator) and how I wait for them today. Tell me, in plain language, which of the three ways fits each one (watcher, flow with a gate, or queue that resumes), how much time I would no longer have to keep the conversation open, and what the watcher would need in order to ask "is it ready?". Don't install or change anything before I say yes. Once I say yes: copy the example watcher, run its test, and set up the first handoff note and the first check for one of my jobs.
+> Read the repository https://github.com/linnoff88-dev/arckhe-espera-sem-voce (the README and the vigia folder). Then look at my project and ask me which jobs take a long time (video, render, transcription, external generator) and how I wait for them today. Tell me, in plain language, which of the three ways fits each one (watcher, flow with a gate, or queue that resumes), how much time I would no longer have to keep the conversation open, and what the watcher would need in order to ask "is it ready?". Don't install or change anything before I say yes. Once I say yes: copy the example watcher, run its test, and set up the first handoff note and the first check for one of my jobs.
 
 ## The three ways of waiting
 
@@ -43,7 +43,7 @@ Open Claude Code or Codex in your project folder and paste:
 ### Test the watcher (a few seconds, no AI)
 
 ```bash
-git clone https://github.com/linnoff88-dev/espera-sem-voce && cd espera-sem-voce
+git clone https://github.com/linnoff88-dev/arckhe-espera-sem-voce && cd espera-sem-voce
 bash vigia/testar.sh        # 5 of 5 ok
 ```
 

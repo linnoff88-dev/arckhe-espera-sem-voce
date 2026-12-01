@@ -1,6 +1,6 @@
 # Espera sin ti
 
-[![Espera sin ti](guia/assets/banner-es.jpg)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/es/)
+[![Espera sin ti](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -16,7 +16,7 @@ Guía completa (landing + diagramas animados): **https://linnoff88-dev.github.io
 
 Abre Claude Code o Codex en la carpeta de tu proyecto y pega:
 
-> Lee el repositorio https://github.com/linnoff88-dev/espera-sem-voce (el README y la carpeta vigia). Después revisa mi proyecto y pregúntame qué trabajos tardan (video, render, transcripción, generador externo) y cómo los espero hoy. Dime, en lenguaje sencillo, cuál de las tres formas sirve para cada uno (vigía, flujo con compuerta o cola que retoma), cuánto tiempo dejaría de estar con la conversación abierta y qué haría falta para que el vigía sepa preguntar "¿ya está listo?". No instales ni cambies nada antes de mi sí. Con mi sí: copia el vigía de ejemplo, ejecuta su prueba y arma la primera nota y la primera verificación para un trabajo mío.
+> Lee el repositorio https://github.com/linnoff88-dev/arckhe-espera-sem-voce (el README y la carpeta vigia). Después revisa mi proyecto y pregúntame qué trabajos tardan (video, render, transcripción, generador externo) y cómo los espero hoy. Dime, en lenguaje sencillo, cuál de las tres formas sirve para cada uno (vigía, flujo con compuerta o cola que retoma), cuánto tiempo dejaría de estar con la conversación abierta y qué haría falta para que el vigía sepa preguntar "¿ya está listo?". No instales ni cambies nada antes de mi sí. Con mi sí: copia el vigía de ejemplo, ejecuta su prueba y arma la primera nota y la primera verificación para un trabajo mío.
 
 ## Las tres formas de esperar
 
@@ -43,7 +43,7 @@ Abre Claude Code o Codex en la carpeta de tu proyecto y pega:
 ### Probar el vigía (pocos segundos, sin IA)
 
 ```bash
-git clone https://github.com/linnoff88-dev/espera-sem-voce && cd espera-sem-voce
+git clone https://github.com/linnoff88-dev/arckhe-espera-sem-voce && cd espera-sem-voce
 bash vigia/testar.sh        # 5 de 5 ok
 ```
 
