@@ -1,6 +1,6 @@
 # Espera sem você
 
-[![Espera sem você](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/)
+[![Espera sem você](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/index.html)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -131,4 +131,4 @@ O timer do systemd não vê o `export` do terminal: ponha a mesma linha no `vigi
 
 ## Licença
 
-MIT. Feito pela [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-espera-sem-voce): conteúdo aberto e gratuito.
+MIT. Feito pela [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/index.html): conteúdo aberto e gratuito.
