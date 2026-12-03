@@ -129,4 +129,4 @@ El timer de systemd no ve el `export` de la terminal: pon la misma línea en `vi
 
 ## Licencia
 
-MIT. Hecho por [ARCKHÉ AI](https://ARCKHÉ AI): contenido abierto y gratuito.
+MIT. Hecho por [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/): contenido abierto y gratuito.

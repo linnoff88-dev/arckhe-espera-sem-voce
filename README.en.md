@@ -129,4 +129,4 @@ The systemd timer does not see a terminal `export`: put the same line in `vigia.
 
 ## License
 
-MIT. Made by [ARCKHÉ AI](https://ARCKHÉ AI): open and free content.
+MIT. Made by [ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-ai/): open and free content.
