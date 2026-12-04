@@ -1,6 +1,6 @@
 # Espera sin ti
 
-[![Espera sin ti](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/es/)
+[![Espera sin ti](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/)](https://linnoff88-dev.github.io/arckhe-espera-sem-voce/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -27,7 +27,7 @@ Abre Claude Code o Codex en la carpeta de tu proyecto y pega:
 | Revisa | cada 5 min | cada 1 a 5 min (definido por fase) | especialistas cada 15–20 s; señal de vida cada 30 s |
 | Se rinde | 8 h sin estar listo (ajustable) | en el límite de cada fase (1 h a 40 h; 10 h en r7ex, 40 h en el avatar de promoavatar) | pedido de chat/agente: 1 intento; si se cae → `failed` + aviso, se retoma con `/job N`. Tarea programada: 2 intentos (nuevo intento tras 30 s) |
 | Aprobación en el medio | no (las órdenes van en la nota) | sí, en la compuerta | no; retomar después con `/job` |
-| Origen | vigía `continua` (proyecto interno, privado) → copia en [`vigia/`](vigia/) | [ARCKHÉccbot](https://github.com/linnoff88-dev/ARCKHÉccbot) | [openpcbotv3](https://github.com/linnoff88-dev/openpcbotv3) |
+| Origen | vigía `continua` (proyecto interno, privado) → copia en [`vigia/`](vigia/) | [ARCKHÉccbot](https://github.com/linnoff88-dev/arckhe-espera-sem-voce/Éccbot) | [openpcbotv3](https://github.com/linnoff88-dev/arckhe-openpcbotv3) |
 
 ---
 

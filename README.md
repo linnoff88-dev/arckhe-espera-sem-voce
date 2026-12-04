@@ -27,7 +27,7 @@ Abra o Claude Code ou o Codex na pasta do seu projeto e cole:
 | Confere | a cada 5 min | a cada 1 a 5 min (definido por fase) | especialistas a cada 15–20 s; sinal de vida a cada 30 s |
 | Desiste | 8 h sem ficar pronto (ajustável) | no limite de cada fase (1 h a 40 h; 10 h no r7ex, 40 h no avatar do promoavatar) | pedido de chat/agente: 1 tentativa; caiu → `failed` + aviso, retoma com `/job N`. Tarefa agendada: 2 tentativas (nova após 30 s) |
 | Aprovação no meio | não (as ordens vão no bilhete) | sim, no portão | não; retomar depois com `/job` |
-| Origem | vigia `continua` (projeto interno, privado) → cópia em [`vigia/`](vigia/) | [arckheccbot](https://github.com/linnoff88-dev/arckheccbot) | [openpcbotv3](https://github.com/linnoff88-dev/openpcbotv3) |
+| Origem | vigia `continua` (projeto interno, privado) → cópia em [`vigia/`](vigia/) | [arckheccbot](https://github.com/linnoff88-dev/arckhe-espera-sem-voce) | [openpcbotv3](https://github.com/linnoff88-dev/arckhe-openpcbotv3) |
 
 ---
 
