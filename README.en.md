@@ -27,7 +27,7 @@ Open Claude Code or Codex in your project folder and paste:
 | Checks | every 5 min | every 1 to 5 min (set per phase) | specialists every 15–20 s; heartbeat every 30 s |
 | Gives up | 8 h without being ready (adjustable) | at each phase's limit (1 h to 40 h; 10 h in r7ex, 40 h for the promoavatar avatar) | chat/agent request: 1 attempt; if it dies → `failed` + notice, resume with `/job N`. Scheduled task: 2 attempts (retry after 30 s) |
 | Approval along the way | no (instructions go in the handoff note) | yes, at the gate | no; resume later with `/job` |
-| Source | `continua` watcher (internal, private project) → copy in [`vigia/`](vigia/) | [ARCKHÉccbot](https://github.com/linnoff88-dev/arckhe-espera-sem-voce/Éccbot) | [openpcbotv3](https://github.com/linnoff88-dev/arckhe-openpcbotv3) |
+| Source | `continua` watcher (internal, private project) → copy in [`vigia/`](vigia/) | [ARCKHÉccbot](https://github.com/linnoff88-dev/arckhe-espera-sem-voce/) | [openpcbotv3](https://github.com/linnoff88-dev/arckhe-openpcbotv3) |
 
 ---
 
